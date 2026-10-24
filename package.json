@@ -11,7 +11,7 @@
     "start": "node dist/index.js",
     "dev": "tsc && node dist/index.js",
     "pkg": "npm run bundle && pkg dist/bundled.cjs --compress GZip",
-    "pkg:test": "npm run bundle && pkg dist/bundled.cjs --targets node20-linux-x64 --compress GZip --output test-binary",
+    "pkg:test": "npm run bundle && pkg dist/bundled.cjs --targets node24-linux-x64 --compress GZip --output test-binary",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
@@ -22,8 +22,8 @@
   },
   "pkg": {
     "targets": [
-      "node20-linux-x64",
-      "node20-linux-arm64"
+      "node24-linux-x64",
+      "node24-linux-arm64"
     ],
     "outputPath": "bin",
     "scripts": []
@@ -35,10 +35,10 @@
     "ws": "^8.18.3"
   },
   "devDependencies": {
-    "@types/node": "^20.11.0",
+    "@types/node": "^24.19.2",
     "@types/ws": "^8.5.10",
     "@vitest/ui": "^4.1.11",
-    "@yao-pkg/pkg": "^6.10.1",
+    "@yao-pkg/pkg": "^6.24.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.3.3",
     "vitest": "^4.1.11"

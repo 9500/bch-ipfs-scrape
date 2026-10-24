@@ -19,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
@@ -52,7 +52,7 @@ jobs:
         run: |
           mkdir -p bin
           npx pkg dist/bundled.cjs \
-            --targets node20-linux-x64,node20-linux-arm64 \
+            --targets node24-linux-x64,node24-linux-arm64 \
             --compress GZip \
             --output bin/bch-ipfs-scrape
           mv bin/bch-ipfs-scrape-x64 bin/bch-ipfs-scrape-linux-x64

@@ -408,7 +408,7 @@ When `BCMR_WORKDIR` is not set:
 - IPFS daemon (optional, required only for the `--ipfs-pin` command)
 
 **For building from source:**
-- Node.js 20+
+- Node.js 24.22.1+ (or 22.23.4+). Older releases, including every Node.js 20.x, are affected by CVE-2026-111497 (Brotli decoder remote code execution) and get no fix.
 - All of the above
 
 ## Advanced Usage
