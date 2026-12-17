@@ -54,6 +54,7 @@ jobs:
           npx pkg dist/bundled.cjs \
             --targets node24-linux-x64,node24-linux-arm64 \
             --compress GZip \
+            --fallback-to-source \
             --output bin/bch-ipfs-scrape
           mv bin/bch-ipfs-scrape-x64 bin/bch-ipfs-scrape-linux-x64
           mv bin/bch-ipfs-scrape-arm64 bin/bch-ipfs-scrape-linux-arm64

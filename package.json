@@ -10,7 +10,7 @@
     "bundle": "npm run build && esbuild dist/index.js --bundle --platform=node --format=cjs --log-override:empty-import-meta=silent --define:PACKAGE_VERSION='\"'$(node -p \"require('./package.json').version\")'\"' --outfile=dist/bundled.cjs",
     "start": "node dist/index.js",
     "dev": "tsc && node dist/index.js",
-    "pkg": "npm run bundle && pkg dist/bundled.cjs --compress GZip",
+    "pkg": "npm run bundle && pkg dist/bundled.cjs --compress GZip --fallback-to-source",
     "pkg:test": "npm run bundle && pkg dist/bundled.cjs --targets node24-linux-x64 --compress GZip --output test-binary",
     "test": "vitest run",
     "test:watch": "vitest",
