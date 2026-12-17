@@ -32,15 +32,15 @@
     "ajv": "^8.12.0",
     "dotenv": "^16.4.5",
     "multiformats": "^13.4.1",
-    "ws": "^8.18.3"
+    "ws": "^8.23.3"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "@types/ws": "^8.5.10",
-    "@vitest/ui": "^4.1.11",
+    "@vitest/ui": "^4.1.12",
     "@yao-pkg/pkg": "^6.24.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.3.3",
-    "vitest": "^4.1.11"
+    "vitest": "^4.1.12"
   }
 }

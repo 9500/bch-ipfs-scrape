@@ -409,6 +409,7 @@ When `BCMR_WORKDIR` is not set:
 
 **For building from source:**
 - Node.js 24.22.1+ (or 22.23.4+). Older releases, including every Node.js 20.x, are affected by CVE-2026-111497 (Brotli decoder remote code execution) and get no fix.
+- On Node.js 26, use 26.15.1 or newer. Earlier 26.x releases are affected by CVE-2026-143945 (`JSON.parse()` memory corruption). Node.js 24 and 22 are not affected.
 - All of the above
 
 ## Advanced Usage
