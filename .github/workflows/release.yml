@@ -67,6 +67,22 @@ jobs:
           echo "$REPORTED"
           [ "$REPORTED" = "bch-ipfs-scrape v${GITHUB_REF#refs/tags/v}" ]
 
+      - name: Set up ARM64 emulation
+        # Registered after packaging so it does not change how pkg builds.
+        uses: docker/setup-qemu-action@v4
+        with:
+          platforms: arm64
+
+      - name: Smoke-test the ARM64 binary
+        # pkg only warns when it leaves the application code out of a
+        # cross-compiled binary, so start the binary before releasing it.
+        run: |
+          REPORTED="$(docker run --rm --platform linux/arm64 \
+            -v "$PWD/bin:/app:ro" debian:stable-slim \
+            /app/bch-ipfs-scrape-linux-arm64 --version)"
+          echo "$REPORTED"
+          [ "$REPORTED" = "bch-ipfs-scrape v${GITHUB_REF#refs/tags/v}" ]
+
       - name: Create release and upload binaries
         uses: softprops/action-gh-release@v2
         with:
